@@ -1,21 +1,21 @@
 
-const express = require('express');
 
+const express = require('express');
 const router = express.Router();
 
+const {
+    getAllProducts,
+    addProduct,
+    getProductById
+} = require('../controllers/productController');
+
 // GET all products
-router.get('/', (req, res) => {
-    res.send("Fetching all products");
-});
+router.get('/', getAllProducts);
 
 // POST a new product
-router.post('/', (req, res) => {
-    res.send("Adding a new product");
-});
+router.post('/', addProduct);
 
 // GET product by ID
-router.get('/:id', (req, res) => {
-    res.send(`Fetching product with ID: ${req.params.id}`);
-});
+router.get('/:id', getProductById);
 
 module.exports = router;
