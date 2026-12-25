@@ -12,7 +12,7 @@ app.use(express.json());
 
 // Connect routes
 app.use('/users', userRoutes);
-app.use('/products', productRoutes);
+app.use('/api/products', productRoutes);
 app.use('/cart', cartRoutes);
 
 const PORT = 3000;

@@ -1,10 +1,10 @@
 
 const productService = require("../services/productService");
+const path = require("path");
 
 // GET all products
 const getAllProducts = (req, res) => {
-    const result = productService.getAllProducts();
-    res.send(result);
+    res.sendFile(path.join(__dirname, "..", "view", "product.html"));
 };
 
 // GET product by ID
