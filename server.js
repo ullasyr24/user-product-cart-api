@@ -1,5 +1,6 @@
 
 const express = require('express');
+const path = require('path');
 
 const app = express();
 
@@ -9,6 +10,7 @@ const cartRoutes = require('./routes/cartRoutes');
 
 // Middleware
 app.use(express.json());
+app.use(express.static(path.join(__dirname, 'public')));
 
 // Connect routes
 app.use('/users', userRoutes);

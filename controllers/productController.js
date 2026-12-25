@@ -1,10 +1,8 @@
-
-const productService = require("../services/productService");
-const path = require("path");
-
+const path = require('path');
+const productService = require('../services/productService');
 // GET all products
 const getAllProducts = (req, res) => {
-    res.sendFile(path.join(__dirname, "..", "view", "product.html"));
+    res.sendFile(path.join(__dirname, '..', 'view', 'product.html'));
 };
 
 // GET product by ID
@@ -15,8 +13,13 @@ const getProductById = (req, res) => {
 
 // POST a new product
 const addProduct = (req, res) => {
-    const result = productService.addProduct();
-    res.send(result);
+    const data = req.body;
+
+    console.log(data);
+
+    res.json({
+        value: data.productName
+    });
 };
 
 module.exports = {
